@@ -1,4 +1,5 @@
 ---
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 import Layout from '../../layouts/Layout.astro';
 import { trips } from '../../data/trips.js';
 
@@ -13,7 +14,7 @@ const { trip } = Astro.props;
 ---
 
 <Layout title={trip.title}>
-  <a href="/travel-memory-astro/" class="text-[var(--md-sys-color-primary)] mb-4 inline-block">← Назад</a>
+  <a href={base} class="text-[var(--md-sys-color-primary)] mb-4 inline-block">← Назад</a>
   <h1 class="text-3xl font-black mb-2 text-[var(--md-sys-color-primary)]">{trip.title}</h1>
   <p class="opacity-70 mb-6">{trip.season} {trip.year}</p>
   <p>{trip.description}</p>
