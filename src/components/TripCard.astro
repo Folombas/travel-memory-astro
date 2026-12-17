@@ -1,0 +1,23 @@
+---
+interface Props {
+  trip: {
+    id: string;
+    title: string;
+    year: number;
+    season: string;
+    description: string;
+    status: string;
+  };
+}
+const { trip } = Astro.props;
+---
+
+<a href={`/trips/${trip.id}`} class="block rounded-2xl bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline)] p-5 hover:border-[var(--md-sys-color-primary)] transition">
+  <div class="text-2xl mb-2">✈️</div>
+  <h2 class="text-xl font-bold text-[var(--md-sys-color-primary)]">{trip.title}</h2>
+  <p class="text-sm opacity-70">{trip.season} {trip.year}</p>
+  <p class="mt-2 text-sm">{trip.description}</p>
+  {trip.status === 'planned' && (
+    <span class="inline-block mt-3 text-xs px-2 py-1 rounded-full bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)]">В планах</span>
+  )}
+</a>
